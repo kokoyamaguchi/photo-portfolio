@@ -2,7 +2,7 @@
  * One-time script to upload public/landing-video.mov to Vercel Blob.
  * Run from project root with: node --env-file=.env.local scripts/upload-landing-video.mjs
  * (Or ensure BLOB_READ_WRITE_TOKEN is in your environment.)
- * Then add the printed URL to .env.local as NEXT_PUBLIC_LANDING_VIDEO_URL=<url>
+ * The app fetches the video URL from blob storage at runtime using BLOB_READ_WRITE_TOKEN.
  */
 
 import { readFileSync, existsSync } from "node:fs";
@@ -53,6 +53,5 @@ const blob = await put("landing-video.mov", stream, {
   addRandomSuffix: false,
 });
 
-console.log("\nUpload complete. Add this to your .env.local:\n");
-console.log(`NEXT_PUBLIC_LANDING_VIDEO_URL=${blob.url}`);
-console.log("\nThen you can remove public/landing-video.mov from the repo and stop tracking it with: git rm --cached public/landing-video.mov");
+console.log("\nUpload complete. The app will fetch the video from blob storage using BLOB_READ_WRITE_TOKEN.");
+console.log("\nYou can remove public/landing-video.mov from the repo and stop tracking it with: git rm --cached public/landing-video.mov");

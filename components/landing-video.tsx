@@ -10,8 +10,10 @@ const BLUR_TRANSITION_MS = 800;
 const FADE_OUT_MS = 700;
 
 export function LandingVideo({
+  videoUrl,
   onComplete,
 }: {
+  videoUrl: string;
   onComplete?: () => void;
 }) {
   const [phase, setPhase] = useState<Phase>("video");
@@ -140,14 +142,8 @@ export function LandingVideo({
           onEnded={handleVideoEnded}
           aria-label="Landing video"
         >
-          <source
-            src={process.env.NEXT_PUBLIC_LANDING_VIDEO_URL ?? "/landing-video.mov"}
-            type="video/quicktime"
-          />
-          <source
-            src={process.env.NEXT_PUBLIC_LANDING_VIDEO_URL ?? "/landing-video.mov"}
-            type="video/mp4"
-          />
+          <source src={videoUrl} type="video/quicktime" />
+          <source src={videoUrl} type="video/mp4" />
         </video>
       </div>
     </div>
